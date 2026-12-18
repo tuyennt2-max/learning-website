@@ -1,0 +1,11 @@
+{% extends "layouts/account.html" %}
+{% block content %}
+<p class="text-sm font-semibold text-emerald-800">{% if teacher %}Giáo viên{% else %}Học sinh{% endif %}</p>
+<h1 class="break-words text-3xl font-bold">Xin chào, {% if teacher %}{{ user.get_full_name|default:user.username }}{% else %}{{ student.full_name }}{% endif %}</h1>
+{% if teacher %}
+  <a class="inline-block rounded-xl bg-emerald-800 px-5 py-3 text-white" href="{% url 'admin:index' %}">Vào trang quản trị →</a>
+{% else %}
+  <p class="break-words">Tài khoản của bạn <strong>{{ user.username }}</strong></p>
+{% endif %}
+{% include "auth/logout.html" %}
+{% endblock %}

@@ -1,0 +1,5 @@
+Bạn đã yêu cầu đặt lại mật khẩu cho tài khoản {{ user.get_username }}.
+Mở liên kết dưới đây trong vòng 30 phút để chọn mật khẩu mới.
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+
+Nếu bạn không yêu cầu thay đổi mật khẩu, hãy bỏ qua email này.

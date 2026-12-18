@@ -1,0 +1,30 @@
+{% extends "layouts/account.html" %}
+{% load static %}
+{% block theme %}<link rel="stylesheet" href="{% static 'css/teacher-pink.css' %}">{% endblock %}
+{% block content %}
+{% if room %}<a href="{% url 'class_members' room.pk %}">← Danh sách học sinh</a>
+{% else %}<a href="{% url 'teacher' %}#classes">← Danh sách lớp</a>{% endif %}
+<h1 class="text-3xl font-bold">{{ title }}</h1>
+{% for message in messages %}<p role="status" class="rounded-xl bg-emerald-50 p-3 text-emerald-800">{{ message }}</p>{% endfor %}
+{% if room %}
+<div class="flex flex-wrap gap-4">
+  <a href="{% url 'class_members' room.pk %}?add=1" {% if not new %}class="underline"{% endif %}>Chọn tài khoản</a>
+  <a href="{% url 'class_new_student' room.pk %}" {% if new %}class="underline"{% endif %}>Tạo học sinh mới</a>
+</div>
+{% if new %}<p>Chỉ cần nhập họ tên. Hệ thống sẽ tạo tên đăng nhập, mật khẩu ngẫu nhiên và ghi danh vào lớp này.</p>{% endif %}
+{% endif %}
+<form method="post" class="space-y-4 [&_input]:w-full [&_select]:w-full [&_textarea]:w-full">
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  {% for field in form %}
+  {% if schedule != None and field.name == "tuition" %}{% include "teacher/schedule.html" %}{% endif %}
+  <div>
+    <label class="block font-semibold mb-1" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+    {% if field.help_text %}<small>{{ field.help_text|safe }}</small>{% endif %}
+    <div class="text-sm text-red-700" role="alert">{{ field.errors }}</div>
+  </div>
+  {% endfor %}
+  <button class="w-full rounded-xl p-3 font-semibold" type="submit">{% if new %}Tạo học sinh{% elif room %}Thêm học sinh{% else %}Lưu lớp{% endif %}</button>
+</form>
+{% endblock %}

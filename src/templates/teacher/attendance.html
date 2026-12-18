@@ -1,0 +1,51 @@
+{% extends "teacher/book_base.html" %}
+{% load static %}
+{% block book %}
+<div class="roster-heading"><h1>Sổ buổi học · {{ room.name }}</h1><span class="count">{{ rows|length }} học sinh</span></div>
+<details {% if picker.errors or not start %}open{% endif %}>
+  <summary>Chọn ngày và giờ khác</summary>
+  <form class="picker" action="{% url 'roll_call' room.pk %}" method="get">
+    {% for field in picker %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+    <button class="save" type="submit">Mở buổi học</button>
+  </form>
+</details>
+{% if planned %}<div class="badges">Tuần này
+{% for s in planned %}
+  <a class="badge" {% if s.starts_at == start %}aria-current="true"{% endif %} href="{% url 'roll_call' room.pk %}?day={{ s.starts_at|date:'Y-m-d' }}&amp;start={{ s.starts_at|date:'H:i' }}">{{ s.starts_at|date:"d/m · H:i" }}</a>
+{% endfor %}
+</div>{% endif %}
+<details>
+  <summary>Lịch sử 6 tháng ({{ history|length }})</summary>
+  <div class="history">
+  {% for s in history %}<a href="{% url 'lesson_book' room.pk s.pk %}">{{ s.starts_at|date:"d/m/Y · H:i" }}<b>{{ s.total }} lượt điểm danh →</b></a>
+  {% empty %}<p>Chưa lưu buổi học nào.</p>{% endfor %}
+  </div>
+</details>
+{% if start %}
+<h2>{{ start|date:"H:i · d/m/Y" }} · {% if lesson %}Đã lưu{% else %}Buổi mới{% endif %}</h2>
+{% if error %}<p class="errorlist" role="alert">{{ error }}</p>{% endif %}
+{% if rows %}
+<form id="roll" method="post" action="{% if lesson %}{% url 'lesson_book' room.pk lesson.pk %}{% else %}{% url 'roll_call' room.pk %}?day={{ start|date:'Y-m-d' }}&amp;start={{ start|date:'H:i' }}{% endif %}">
+  {% csrf_token %}<input type="hidden" name="version" value="{{ version }}">
+  <div class="roster-heading">
+    <button type="button" class="badge" id="present" hidden>Đánh dấu có mặt cho các bạn chưa điểm danh</button>
+    <button type="submit" class="save">Lưu buổi học</button>
+  </div>
+  <p id="totals" aria-live="polite"></p>
+  <p>Điểm và nhận xét riêng là tùy chọn. Xóa nội dung đã nhập rồi lưu sẽ bỏ dữ liệu đó.</p>
+  <input type="search" id="find-row" aria-label="Tìm theo họ tên" placeholder="Tìm học sinh trong lớp">
+  <div class="roll-head" aria-hidden="true"><b>Học sinh</b><b>Điểm danh</b><b>Điểm / 10</b><b>Nhận xét riêng</b></div>
+  {% for member, form in rows %}
+  <fieldset class="roll-row">
+    <legend class="sr-only">{{ member.student.full_name }}</legend>
+    <div><a href="{% url 'student_profile' room.pk member.student_id %}">{{ member.student.full_name }}</a></div>
+    {% for field in form %}<div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+  </fieldset>
+  {% endfor %}
+  <p hidden id="empty-roll">Không tìm thấy học sinh.</p>
+  <div class="roster-heading"><span id="dirty" role="status"></span><button type="submit" class="save">Lưu buổi học</button></div>
+</form>
+<script defer src="{% static 'js/attendance.js' %}"></script>
+{% else %}<p>Lớp chưa có học sinh. <a href="{% url 'class_members' room.pk %}?add=1">Thêm học sinh →</a></p>{% endif %}
+{% endif %}
+{% endblock %}

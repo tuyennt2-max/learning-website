@@ -1,0 +1,26 @@
+{% extends "teacher/book_base.html" %}
+{% block book %}
+<div class="roster-heading"><h1>{{ student.full_name }}</h1><a class="badge" href="{% url 'roll_call' room.pk %}">Điểm danh →</a></div>
+<p>Tên đăng nhập <b>{{ student.user.username }}</b> · {{ room.name }}</p>
+{% if other_rooms %}<div class="badges">Lớp khác
+{% for other in other_rooms %}<a class="badge" href="{% url 'student_profile' other.pk student.pk %}?month={{ study.selected }}#study">{{ other.name }}</a>{% endfor %}</div>{% endif %}
+{% include "components/study_history.html" %}
+<h2>Thông tin học sinh</h2>
+<p>Hồ sơ dùng chung cho các lớp. Sửa họ tên không đổi tên đăng nhập. Chỉ giáo viên xem được số phụ huynh và ghi chú nội bộ.</p>
+<form method="post">
+  {% csrf_token %}{{ form.non_field_errors }}
+  <div class="profile-fields">
+  {% for field in form %}
+    <div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+  {% endfor %}
+  </div>
+  <button class="save" type="submit">Lưu hồ sơ</button>
+</form>
+<details>
+  <summary>Cho học sinh rời {{ room.name }}</summary>
+  <p>Tài khoản, lịch sử và các lớp khác được giữ lại. Khi cần, dùng “Chọn tài khoản” để ghi danh lại.</p>
+  <form method="post" action="{% url 'student_remove' room.pk student.pk %}">
+    {% csrf_token %}<button class="save" type="submit">Xác nhận rời lớp</button>
+  </form>
+</details>
+{% endblock %}

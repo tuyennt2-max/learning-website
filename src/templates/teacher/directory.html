@@ -1,0 +1,27 @@
+{% extends "teacher/book_base.html" %}
+{% load static %}
+{% block book %}
+<div class="roster-heading"><h1>Học sinh đang học</h1><span class="count">{{ roster|length }} học sinh</span></div>
+<p>Nhấn vào tên học sinh để mở hồ sơ và xem chuyên cần.</p>
+<div class="filters">
+  <input type="search" id="roster-search" aria-label="Tìm học sinh" placeholder="Tìm tên, tài khoản hoặc số điện thoại">
+  <select id="filter-room" aria-label="Lọc theo lớp"><option value="">Tất cả lớp</option>
+    {% for room in rooms %}<option value="{{ room.pk }}">{{ room.name }}</option>{% endfor %}
+  </select>
+</div>
+<ol id="roster">
+{% for student in roster %}
+  <li data-phone="{{ student.phone }}">
+    <span>{{ forloop.counter }}</span>
+    <div><a class="student-name" href="{% url 'student_profile' student.memberships.0.classroom_id student.pk %}">{{ student.full_name }}</a><small>{{ student.user.username }}</small></div>
+    <div class="badges">
+    {% for m in student.memberships %}
+      <a class="badge" data-class="{{ m.classroom_id }}" href="{% url 'student_profile' m.classroom_id student.pk %}">{{ m.classroom.name }} →</a>
+    {% endfor %}
+    </div>
+  </li>
+{% endfor %}
+</ol>
+<p hidden id="no-student" role="status">Không tìm thấy học sinh.</p>
+<script defer src="{% static 'js/roster.js' %}"></script>
+{% endblock %}

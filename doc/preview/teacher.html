@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tổng quan · Lớp học của tôi</title>
+  <style>*{box-sizing:border-box}
+:root{--ink:#192f35;--green:#066e59;--muted:#596d75;--line:#e2eae9;--mint:#def5eb;scroll-padding-top:18px}
+body{margin:0;background:#f5f8f8;font:15px/1.5 system-ui,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+a,button,select{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+button{border:0;background:none;padding:0}
+[hidden]{display:none!important}
+svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+aside{position:fixed;inset:0 auto 0 0;width:234px;background:white;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:28px 18px;overflow:auto}
+.brand,nav a,.profile,article,.stats a,header,.heading{display:flex;align-items:center;gap:14px}
+.brand{font-size:18px;font-weight:750;letter-spacing:-.6px;gap:10px;margin:0 6px}
+i{display:grid;place-items:center;flex:none;width:44px;height:44px;font-style:normal;font-weight:bold;border-radius:14px;background:var(--mint);color:var(--green)}
+.brand i{color:white;background:var(--green);width:38px;height:38px;border-radius:12px}
+nav{margin:46px 0}
+nav a,footer{font-weight:550;color:var(--muted)}
+nav a{padding:13px 16px;border-radius:12px;margin-bottom:6px}
+nav a:hover,nav [aria-current]{background:var(--mint);color:var(--green)}
+footer{margin-top:auto;border-top:1px solid var(--line);padding:22px 12px 0;display:grid;gap:20px;font-size:14px}
+footer :is(a,button):hover{text-decoration:underline}
+main{margin-left:234px;padding:24px clamp(20px,3vw,54px) 64px;max-width:1520px}
+header,.heading{justify-content:space-between}
+header{margin-bottom:24px;font-size:21px}
+.profile{font-size:14px;max-width:55%;gap:10px}
+.profile i{border-radius:50%;background:#fce6c0;color:#945215}
+small{display:block;color:var(--muted);font-size:13px;font-weight:450}
+section,.stats a{background:white;border:1px solid var(--line);border-radius:19px;padding:22px;min-width:0}
+.welcome{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#d7f3e9,#e6f8e9);border:0;padding:30px 34% 30px 32px;color:#124f45}
+.welcome small{color:var(--green);font-weight:650}
+.welcome img{position:absolute;right:2%;bottom:0;width:32%;height:100%;z-index:-1}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,2.3vw,34px);letter-spacing:-1px;margin:6px 0 10px;line-height:1.25}
+h2{font-size:18px;letter-spacing:-.45px}
+.stats,.columns{display:grid;gap:18px;margin-top:20px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats a{font-size:14px;color:var(--muted);padding:18px;gap:12px}
+.stats a:hover{border-color:#75b6a3}
+.stats strong{display:block;color:var(--ink);font-size:26px;line-height:1.25}
+.stats a:nth-child(2) i{background:#eeeaff;color:#7055bf}
+.stats a:nth-child(3) i{background:#fff0d9;color:#b66310}
+.stats a:nth-child(4) i,[data-mode=online] :is(i,em){background:#e4efff;color:#265dae}
+.columns{grid-template-columns:1.16fr 1fr;align-items:start}
+select{font-size:14px;border:1px solid var(--line);border-radius:10px;background:white;padding:7px}
+.heading button{color:var(--green);font-size:14px;font-weight:600}
+article{padding:16px 0;border-bottom:1px solid var(--line)}
+article:last-of-type{border:0;padding-bottom:0}
+article div{flex:1;min-width:0}
+article small{margin-top:3px}
+article p{margin-top:8px;white-space:pre-line}
+article strong{font-size:20px;color:var(--green)}
+em{border-radius:20px;background:var(--mint);color:var(--green);padding:4px 10px;font-size:12px;font-weight:600;font-style:normal}
+.week{display:grid;grid-template-columns:repeat(7,1fr);margin:16px 0 6px;gap:4px}
+.week button{padding:9px 0;color:var(--muted);background:#f5f8f8;border-radius:11px;font-size:12px}
+.week b{display:block;font-size:15px;margin-top:4px}
+.week [aria-current],.week button:hover{background:var(--mint);color:var(--green)}
+.week [aria-pressed=true]{color:white;background:var(--green)}
+time{color:var(--green);border-right:3px solid #72cfb4;padding-right:15px;font-weight:700}
+.empty{color:var(--muted);padding:28px 8px;text-align:center;font-size:14px}
+@media(max-width:1150px){.stats{grid-template-columns:1fr 1fr}.columns{grid-template-columns:1fr 1fr}}
+@media(max-width:980px){
+ aside{position:static;width:auto;padding:16px 4%;flex-direction:row;justify-content:space-between;align-items:center}
+ footer{display:flex;align-items:center;margin:0;padding:0;border:0}
+ nav{position:fixed;inset:auto 0 0;background:white;display:flex;margin:0;z-index:5;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ nav a{flex:1;flex-direction:column;gap:4px;padding:8px 0;font-size:12px;margin:0}
+ main{margin:0;padding:20px 4% 110px}
+}
+@media(max-width:740px){
+ .columns{grid-template-columns:1fr}
+ .columns,.stats{gap:12px;margin-top:12px}
+ section{padding:18px}
+ .stats a{font-size:12px;padding:13px 10px;gap:8px}
+ .stats strong{font-size:22px}
+ i{width:34px;height:34px;border-radius:10px}
+ .welcome{padding:22px 27% 22px 19px;font-size:14px}
+ .welcome img{right:-5%;height:auto}
+ header{font-size:18px;margin-bottom:16px}
+ aside{flex-wrap:wrap;gap:12px}
+ footer{font-size:13px;margin-left:auto}
+ .brand{font-size:16px;margin:0}
+ article{gap:10px}
+}
+</style>
+  
+</head>
+<body id="overview">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-14 4h2m3 0h2"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0114 0v2M16 4a4 4 0 010 8m2 3q4 1 4 6"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M4 20V12m8 8V4m8 16V8"/></symbol>
+  <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/></symbol>
+</svg>
+<aside>
+  <a class="brand" href="#overview"><i><svg><use href="#book"/></svg></i>Lớp học của tôi</a>
+  <nav aria-label="Điều hướng">
+    <a href="#overview" aria-current="location"><svg><use href="#grid"/></svg>Tổng quan</a>
+    <a href="#classes"><svg><use href="#book"/></svg>Lớp học</a>
+    <a href="#schedule"><svg><use href="#calendar"/></svg>Lịch học</a>
+    <a href="#results"><svg><use href="#bars"/></svg>Kết quả</a>
+  </nav>
+  <footer>Minh họa<a href="student.html">Xem bản học sinh ↗</a></footer>
+</aside>
+<main>
+  <header>
+    <strong>Tổng quan</strong>
+    <div class="profile"><i>T</i><div><b>Thu Hà</b><small>Giáo viên</small></div></div>
+  </header>
+  <section class="welcome">
+    <small>Hôm nay · 16/12/2026</small>
+    <h1>Xin chào, Thu Hà!</h1>
+    
+      <p>Buổi tiếp theo · <b>Toán 9 · Đại số</b><br>18:30 · 16/12/2026</p>
+    
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTkwIj4KIDxjaXJjbGUgY3g9IjE2NSIgY3k9IjEyMSIgcj0iMTA1IiBmaWxsPSIjYzdlYmRiIi8+CiA8ZWxsaXBzZSBjeD0iMTYxIiBjeT0iMTY2IiByeD0iMTI3IiByeT0iMTAiIGZpbGw9IiNiNWRmY2YiLz4KIDxnIHN0cm9rZT0iIzE3NGU0NiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxwYXRoIGZpbGw9IiNmZmI4NTciIGQ9Ik02NSAxMzFoMTY0djM0SDY1YTE3IDE3IDAgMDEwLTM0WiIvPgogIDxwYXRoIGZpbGw9IiNmZmZiZWQiIGQ9Ik0yMjkgMTM3aC05OGExMSAxMSAwIDAwMCAyMmg5OHEtNy0xMSAwLTIyWiIvPgogIDxwYXRoIGZpbGw9IiMyMTg4NzYiIGQ9Ik0yMzQgOTZINzh2MzVoMTU2YTE3LjUgMTcuNSAwIDAwMC0zNVoiLz4KICA8cGF0aCBmaWxsPSIjZmZmYmVkIiBkPSJNNzggMTAyaDk4YTExLjUgMTEuNSAwIDAxMCAyM0g3OHE2LTExIDAtMjNaIi8+CiAgPHBhdGggc3Ryb2tlPSIjZmZlZmJjIiBkPSJNMjA4IDEwMnYyM204LTIzdjIzTTY5IDEzN3YyMm04LTIydjIyIi8+CiAgPHBhdGggZmlsbD0iIzEzNWQ1MSIgZD0iTTEwMSA1OHYyN3E0OCAyOSA5NiAwVjU4Ii8+CiAgPHBhdGggZmlsbD0iIzI1OWM4MCIgZD0ibTY2IDUxIDgzLTMxIDg0IDMxLTg0IDMwWiIvPgogIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmY2U3MSIgZD0ibTE0OSA1MS01MyA2djI5Ii8+CiAgPHBhdGggZmlsbD0iI2ZmYmU1NyIgZD0ibTk2IDc2LTYgMTdoMTJaIi8+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoMjUgMjY2IDExNSkiPgogICA8cmVjdCB4PSIyNTYiIHk9IjYwIiB3aWR0aD0iMTkiIGhlaWdodD0iOTEiIHJ4PSI1IiBmaWxsPSIjZmZjMjVmIi8+CiAgIDxwYXRoIGQ9Ik0yNTYgNzJoMTltLTE5IDZoMTltLTEwIDF2NjEiIGZpbGw9Im5vbmUiLz4KICAgPHBhdGggZmlsbD0iI2ZmZmJlZCIgZD0ibTI1NiAxNDUgMTAgMjIgOS0yMloiLz4KICA8L2c+CiA8L2c+CiA8cGF0aCBmaWxsPSIjZmZhYjM0IiBkPSJtNTEgNzAgNCAxMiAxMiA0LTEyIDQtNCAxMi00LTEyLTEyLTQgMTItNFpNMjU1IDE2bDMgOSA5IDMtOSAzLTMgOS0zLTktOS0zIDktM1oiLz4KIDxjaXJjbGUgY3g9IjIwIiBjeT0iMTIzIiByPSI1IiBmaWxsPSIjNDhhZTkzIi8+PGNpcmNsZSBjeD0iMzAwIiBjeT0iNDciIHI9IjQiIGZpbGw9IiM0OGFlOTMiLz4KPC9zdmc+Cg==" alt="">
+  </section>
+  <div class="stats">
+    <a href="#classes"><i><svg><use href="#book"/></svg></i><div>Lớp đang dạy<strong>4</strong></div></a>
+    <a href="#classes"><i><svg><use href="#people"/></svg></i><div>Học sinh<strong>72</strong></div></a>
+    <a href="#schedule"><i><svg><use href="#calendar"/></svg></i><div>Buổi tuần này<strong>4</strong></div></a>
+    <a href="#classes"><i><svg><use href="#screen"/></svg></i><div>Lớp online<strong>2</strong></div></a>
+  </div>
+  <div class="columns">
+    <section id="classes">
+      <div class="heading"><h2>Lớp học của tôi</h2>
+        <select aria-label="Lọc hình thức học" hidden><option value="">Tất cả</option><option value="online">Online</option><option value="offline">Offline</option></select>
+      </div>
+      
+      <article data-mode="online">
+        <i><svg><use href="#screen"/></svg></i>
+        <div><b>Toán 9 · Đại số</b><small>Thứ 4, 6 · 18:30</small><small>26 học sinh</small></div>
+        <em>Online</em>
+      </article>
+      
+      <article data-mode="offline">
+        <i><svg><use href="#book"/></svg></i>
+        <div><b>Ôn thi vào lớp 10</b><small>Thứ 5 · 19:00</small><small>18 học sinh</small></div>
+        <em>Offline</em>
+      </article>
+      
+      <article data-mode="offline">
+        <i><svg><use href="#book"/></svg></i>
+        <div><b>Toán 8 · Hình học</b><small>Thứ 7 · 09:30</small><small>21 học sinh</small></div>
+        <em>Offline</em>
+      </article>
+      
+      <article data-mode="online">
+        <i><svg><use href="#screen"/></svg></i>
+        <div><b>Toán nâng cao 9</b><small>Chủ nhật · 15:00</small><small>15 học sinh</small></div>
+        <em>Online</em>
+      </article>
+      
+      <p class="empty" id="no-match" hidden>Không có lớp phù hợp.</p>
+    </section>
+    <section id="schedule">
+      <div class="heading"><h2>Lịch tuần này</h2><button type="button" hidden>Cả tuần</button></div>
+      <div class="week">
+      
+        <button type="button" data-day="2026-12-14" aria-label="T2 14/12" aria-pressed="false"  disabled>T2<b>14</b></button>
+      
+        <button type="button" data-day="2026-12-15" aria-label="T3 15/12" aria-pressed="false"  disabled>T3<b>15</b></button>
+      
+        <button type="button" data-day="2026-12-16" aria-label="T4 16/12" aria-pressed="false" aria-current="date" disabled>T4<b>16</b></button>
+      
+        <button type="button" data-day="2026-12-17" aria-label="T5 17/12" aria-pressed="false"  disabled>T5<b>17</b></button>
+      
+        <button type="button" data-day="2026-12-18" aria-label="T6 18/12" aria-pressed="false"  disabled>T6<b>18</b></button>
+      
+        <button type="button" data-day="2026-12-19" aria-label="T7 19/12" aria-pressed="false"  disabled>T7<b>19</b></button>
+      
+        <button type="button" data-day="2026-12-20" aria-label="CN 20/12" aria-pressed="false"  disabled>CN<b>20</b></button>
+      
+      </div>
+      
+      <article data-date="2026-12-16">
+        <time>18:30<small>16/12</small></time>
+        <div><b>Toán 9 · Đại số</b><small>Online</small></div>
+      </article>
+      
+      <article data-date="2026-12-17">
+        <time>19:00<small>17/12</small></time>
+        <div><b>Ôn thi vào lớp 10</b><small>Offline</small></div>
+      </article>
+      
+      <article data-date="2026-12-19">
+        <time>09:30<small>19/12</small></time>
+        <div><b>Toán 8 · Hình học</b><small>Offline</small></div>
+      </article>
+      
+      <article data-date="2026-12-20">
+        <time>15:00<small>20/12</small></time>
+        <div><b>Toán nâng cao 9</b><small>Online</small></div>
+      </article>
+      
+      <p class="empty" id="no-day" hidden>Ngày này chưa có lịch học.</p>
+    </section>
+  </div>
+  <div class="columns" id="results">
+    <section><h2>Điểm mới nhất</h2>
+    
+      <article><div><b>Nguyễn Minh An · Kiểm tra 15 phút</b><small>Toán 9 · Đại số · 11/12</small></div><strong>8,5</strong></article>
+    
+    </section>
+    <section><h2>Nhận xét gần đây</h2>
+    
+      <article><div><b>Toán 9 · Đại số</b><small>11/12 · Nguyễn Minh An</small><p>Em đã nắm chắc cách giải phương trình. Chú ý kiểm tra điều kiện của ẩn trước khi kết luận.</p></div></article>
+    
+    </section>
+  </div>
+</main>
+<script>const all = selector => [...document.querySelectorAll(selector)];
+
+function filterRows(rows, field, value, message) {
+  rows.forEach(row => { row.hidden = Boolean(value && row.dataset[field] !== value); });
+  document.querySelector(message).hidden = !rows.length || rows.some(row => !row.hidden);
+}
+
+const modes = document.querySelector('#classes select');
+const rooms = all('[data-mode]');
+modes.hidden = rooms.length === 0;
+modes.onchange = () => filterRows(rooms, 'mode', modes.value, '#no-match');
+
+const lessons = all('[data-date]');
+const days = all('[data-day]');
+const reset = document.querySelector('#schedule .heading button');
+function selectDay(date) {
+  days.forEach(day => day.setAttribute('aria-pressed', String(day.dataset.day === date)));
+  reset.hidden = !date;
+  filterRows(lessons, 'date', date, '#no-day');
+}
+days.forEach(day => {
+  day.disabled = !lessons.length;
+  day.onclick = () => selectDay(day.dataset.day);
+});
+reset.onclick = () => selectDay('');
+
+function highlight() {
+  all('nav a').forEach(link => {
+    if (link.hash === (location.hash || '#overview')) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('hashchange', highlight);
+highlight();
+</script></body>
+</html>

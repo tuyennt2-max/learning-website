@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 194">
+ <defs>
+   <path id="spark" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12" fill="#ffca58" stroke="#ac6126" stroke-width="1.5"/>
+   <path id="heart" d="M0 9C-23-7-6-17 0-8C6-17 23-7 0 9" fill="#ff81a6"/>
+ </defs>
+ <ellipse cx="184" cy="175" rx="146" ry="10" fill="#efa2bc" opacity=".58"/>
+ <g stroke="#542d40" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.4">
+  <g transform="translate(75 26) rotate(-17)"><use href="#heart" stroke-width="2"/></g>
+  <use href="#spark" x="37" y="81"/><use href="#spark" x="303" y="48"/>
+  <use href="#spark" x="247" y="150"/>
+  <path fill="#fff" d="M120 166Q122 100 175 103Q232 103 235 167Z"/>
+  <path fill="#ed4981" d="M149 119h56l18 50h-95Z"/>
+  <path fill="white" d="M101 65Q93 39 101 20Q109 13 142 32Q174 25 205 32Q235 12 246 21Q255 33 249 62C280 126 224 138 176 138C121 138 75 122 101 65Z"/>
+  <path fill="none" d="M105 88l-26-3m27 15-25 4m30 6-20 11m154-32 26-5m-26 16 25 4m-30 6 20 11"/>
+  <g fill="#432132" stroke="none">
+   <ellipse cx="137" cy="90" rx="5.5" ry="8"/><ellipse cx="215" cy="90" rx="5.5" ry="8"/>
+   <ellipse fill="#ffbdce" cx="124" cy="105" rx="11" ry="5"/><ellipse fill="#ffbdce" cx="228" cy="105" rx="11" ry="5"/>
+  </g>
+  <ellipse cx="176" cy="100" rx="7.5" ry="5" fill="#ffce55" stroke-width="2.5"/>
+  <g transform="translate(223 39) rotate(20)" fill="#fc427b">
+   <path d="M-4 0Q-39-43-39-3Q-42 29-5 9L5 9Q42 29 39-3Q39-43 4 0Z"/>
+   <path d="M-8 1q-17-8-12 4q3 4 13 1m15-5q17-8 12 4q-3 4-13 1" fill="#ce205c" stroke-width="2.4"/>
+   <circle cy="3" r="12"/>
+   <path d="M-30-10l2-3m22 13 2-2" stroke="#ffb1ca"/>
+  </g>
+  <path fill="#e84f83" d="M93 140q41-13 83 6 38-17 83-6l-9 29-74 9-74-9Z"/>
+  <path fill="#fff9ef" d="M91 136q51-12 85 7 35-19 85-7l-12 27q-39-4-73 11-36-14-73-11Z"/>
+  <path d="M176 143v31" fill="none"/>
+  <path stroke="#dda9a1" stroke-width="2" fill="none" d="M136 145q17 1 29 6m-29 2q17 1 29 6m23-8q15-6 28-6m-28 14q15-6 28-6"/>
+  <path fill="#fff" d="M111 125c-24-1-23 27-5 28 20 1 24-26 5-28Zm128 0c-20 1-17 27 2 28 20 0 21-29-2-28Z"/>
+  <g stroke-width="2.6">
+   <rect x="28" y="152" width="65" height="20" rx="6" fill="#c9b3ff"/>
+   <path fill="#fffaf1" d="M89 157H47q-6 5 0 10h42Z"/>
+   <rect x="34" y="132" width="58" height="20" rx="6" fill="#ff98b8"/>
+   <path fill="#fffaf1" d="M37 137h36q6 5 0 10H37Z"/>
+   <circle cx="319" cy="146" r="13" fill="none" stroke-width="6"/>
+   <path fill="#fff" d="M268 122h48v33q0 17-16 17h-16q-16 0-16-17Z"/>
+   <use href="#heart" transform="translate(292 148) scale(.82)" stroke="none"/>
+   <path fill="none" stroke="#fff" stroke-width="5" d="M284 110c-10-12 11-14 0-28m14 28c-8-10 9-12 2-22"/>
+  </g>
+ </g>
+</svg>

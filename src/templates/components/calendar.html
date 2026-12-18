@@ -1,0 +1,48 @@
+<section id="schedule">
+  <div class="heading">
+    <div><h2>{% if teacher %}Lịch dạy{% else %}Lịch học{% endif %} trong tuần</h2>
+      <small>{{ monday|date:"d/m" }} – {{ sunday|date:"d/m/Y" }} · {{ sessions|length }} buổi</small>
+    </div>
+    <div class="pager">
+      {% if offset > min_offset %}<a aria-label="Tuần trước" href="?week={{ offset|add:'-1' }}#schedule">‹</a>{% endif %}
+      <a href="?week=0#schedule">Hôm nay</a>
+      {% if offset < 520 %}<a aria-label="Tuần sau" href="?week={{ offset|add:'1' }}#schedule">›</a>{% endif %}
+    </div>
+  </div>
+  <div class="week-scroll" role="region" aria-label="Lịch cả tuần theo giờ Việt Nam">
+    <div class="timetable" style="--hours:{{ hour_count }}">
+      <div class="axis">
+        <div class="zone">Giờ VN</div>
+        <div class="ticks">{% for hour in hours %}<span>{{ hour }}</span>{% endfor %}</div>
+      </div>
+      {% for label, day, events, duration in week %}
+      <div class="day" {% if day == today %}aria-current="date"{% endif %}>
+        <div class="day-title">{{ label }}<b>{{ day|date:"d" }}</b>
+          {% if events %}<small>{{ events|length }} buổi · {{ duration }}</small>{% else %}<span class="free">Trống</span>{% endif %}
+        </div>
+        <div class="events">
+          {% for event in events %}
+          <a class="event{% if not event.minutes %} unknown{% endif %}"
+             style="--h:{{ event.classroom.hue }};--top:{{ event.top }};--duration:{{ event.minutes }};--lane:{{ event.lane }};--lanes:{{ event.lanes }}"
+             data-start="{{ event.starts_at|date:'H:i' }}"
+             title="{{ event.classroom.name }} · {{ event.starts_at|date:'H:i' }}{% if event.end_time %}–{{ event.end_time }}{% else %} · Chưa có giờ kết thúc{% endif %} · {{ event.classroom.get_mode_display }}"
+             href="{% if teacher %}{% url 'class_members' event.classroom_id %}{% else %}#classes{% endif %}">
+            <time>{{ event.starts_at|date:"H:i" }}{% if event.end_time %}–{{ event.end_time }}{% endif %}</time>
+            <b>{{ event.classroom.name }}</b>
+            {% if not event.minutes %}<small>Chưa có giờ kết thúc</small>{% else %}<span>{{ event.classroom.get_mode_display }}</span>{% endif %}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="event-info" aria-live="polite" hidden></div>
+  {% if not sessions %}<p class="empty">Chưa có lịch trong tuần này.{% if teacher and archived %} <a href="#archived" class="create-link">Xem lớp đã lưu trữ ({{ archived|length }}) →</a>{% endif %}</p>{% endif %}
+  {% if teacher %}
+  <div class="legend">
+    {% for room in classes %}<a style="--h:{{ room.hue }}" href="{% url 'class_members' room.pk %}">{{ room.name }}</a>{% endfor %}
+    <a class="create-link" href="{% url 'class_create' %}">+ Thêm lớp</a>
+  </div>
+  {% endif %}
+</section>

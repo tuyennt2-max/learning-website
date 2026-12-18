@@ -1,0 +1,42 @@
+{% extends "layouts/account.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold tracking-tight">{{ title }}</h1>
+{% with page=request.resolver_match.url_name %}
+  {% if page == "password_reset_done" %}
+    <p>Nếu email thuộc một tài khoản đang hoạt động, bạn sẽ nhận được liên kết đặt lại mật khẩu có hiệu lực trong 30 phút.</p>
+  {% elif page == "password_reset_confirm" and not validlink %}
+    <p>Liên kết đã hết hạn hoặc không hợp lệ.</p>
+    <a class="block text-emerald-800 underline" href="{% url 'password_reset' %}">Yêu cầu liên kết mới</a>
+  {% elif form %}
+    {% if page == "password_reset" %}
+      <p>Nhập email đã đăng ký. Nếu chỉ đăng ký bằng số điện thoại, hãy liên hệ giáo viên để được hỗ trợ.</p>
+    {% endif %}
+    <form method="post" class="space-y-4 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-slate-300 [&_input]:p-3 [&_input]:focus:outline-emerald-700">
+      {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <div role="alert" class="text-sm text-red-700">{{ form.non_field_errors }}</div>
+      {% for field in form %}
+        <div>
+          <label class="mb-1 block text-sm font-semibold" for="{{ field.id_for_label }}">
+            {% if page == "login" and field.name == "username" %}Email, số điện thoại hoặc tên đăng nhập{% else %}{{ field.label }}{% endif %}
+          </label>
+          {{ field }}
+          <div role="alert" class="text-sm text-red-700">{{ field.errors }}</div>
+          {% if field.help_text %}<div id="{{ field.auto_id }}_helptext" class="mt-1 text-sm text-slate-600">{{ field.help_text|safe }}</div>{% endif %}
+        </div>
+      {% endfor %}
+      <button class="w-full rounded-xl bg-emerald-800 p-3 font-semibold text-white hover:bg-emerald-950" type="submit">
+        {% if page == "password_reset" %}Gửi liên kết{% else %}{{ title }}{% endif %}
+      </button>
+    </form>
+  {% endif %}
+  <div class="flex flex-wrap justify-between gap-3 text-emerald-800 underline">
+    {% if page == "login" %}
+      <a href="{% url 'register' %}">Đăng ký học sinh</a>
+      <a href="{% url 'password_reset' %}">Quên mật khẩu?</a>
+    {% else %}
+      <a href="{% url 'login' %}">Đăng nhập</a>
+    {% endif %}
+  </div>
+{% endwith %}
+{% endblock %}

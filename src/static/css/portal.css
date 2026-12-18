@@ -1,0 +1,79 @@
+*{box-sizing:border-box}
+body{
+  --green:#066e59;
+  margin:0;background:#fffdf6;color:#172f30;
+  font:16px/1.55 system-ui,sans-serif;
+}
+a,button{color:var(--green);text-decoration:none;font-weight:650}
+button{font:inherit;background:none;border:0;cursor:pointer}
+a:hover,button:hover{color:#003d32}
+:focus-visible{outline:3px solid #c98022;outline-offset:4px}
+header,body:not(.auth) main{width:min(1160px,88%);margin:auto}
+header,nav,.actions,.logo,.primary,.outline,article{display:flex;align-items:center}
+header{justify-content:space-between;padding:29px 0}
+.logo{gap:12px;font-size:21px;font-weight:800;letter-spacing:-.7px;color:#123d36}
+.logo svg{width:44px;height:44px;padding:7px;border-radius:14px;background:var(--green);color:white}
+nav{gap:28px}
+.primary,.outline{justify-content:center;border:1.5px solid var(--green);border-radius:14px;padding:14px 24px}
+nav .outline{padding:9px 21px}
+.outline:hover{background:#e3f5ea}
+.primary,.auth button[type=submit]{background:var(--green);color:white}
+.primary:hover,.auth button[type=submit]:hover{background:#044b3e;color:white}
+.primary:after{content:"→";font:24px/1 Arial;margin-left:16px}
+.hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(24px,5vh,75px) 0 6vh}
+.hero img{width:100%;height:auto}
+.hero h1{font-size:clamp(54px,6.4vw,88px);line-height:1.14;letter-spacing:-.055em;margin:0;font-weight:800}
+.hero span{color:var(--green);position:relative}
+.hero span:after{content:"";position:absolute;inset:94% -3% auto 1%;height:16%;border-top:8px solid #ffc455;border-radius:50%;transform:rotate(-3deg);z-index:-1}
+p{color:#506360;margin:0}
+.hero p{max-width:440px;font-size:clamp(17px,1.5vw,20px);margin:32px 0;line-height:1.7}
+.actions{gap:14px;flex-wrap:wrap}
+.features{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #d9e2da;padding:38px 0 50px;gap:24px}
+article{gap:18px;justify-content:center}
+article svg{width:58px;height:58px;flex:none;padding:14px;background:#d5f1e4;stroke:var(--green);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;border-radius:18px}
+article:nth-child(2) svg{background:#ffebbc;stroke:#995308}
+article:last-child svg{background:#e6e3ff;stroke:#6852ab}
+article h2{margin:0 0 3px;font-size:19px;letter-spacing:-.5px}
+article p{font-size:15px}
+.auth .logo{align-self:center;margin-bottom:26px}
+.auth section{border:1px solid #dde5dc;box-shadow:0 12px 42px #2035260a}
+.auth input{background:#fbfcfa}
+.auth [role=alert]:empty{display:none}
+@media(max-width:950px){
+  .actions a{padding:12px 14px;font-size:15px}
+  article{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:780px){
+  header{padding:20px 0}
+  nav>a:first-child{display:none}
+  nav .outline{padding:7px 12px;font-size:14px}
+  .logo{font-size:17px;gap:8px}
+  .logo svg{width:36px;height:36px}
+  .hero{grid-template-columns:1fr;text-align:center;padding:32px 0 22px}
+  .hero p{margin:26px auto 22px}
+  .hero h1{font-size:clamp(42px,12vw,66px)}
+  .actions{justify-content:center;gap:10px}
+  .hero img{max-width:450px;margin:24px auto 0}
+  .features{grid-template-columns:1fr;padding:26px 0}
+  article{flex-direction:row;justify-content:start;align-items:center}
+}
+@media(max-width:380px){
+  .actions a{width:100%}
+  .logo{font-size:15px}
+}
+.auth form :is(textarea,select,input:not([type=hidden])){width:100%;padding:10px;border:1px solid #bdcec9;border-radius:10px}
+.auth main:has(.editor){max-width:750px}
+.editor{background:#f3f9f6;border:1px solid #d4e9dd;border-radius:16px;padding:14px;min-width:0}
+.editor legend{font-weight:700;padding:0 6px}
+.editor small{color:#506360}
+.slot:not([hidden]){display:flex;align-items:start;gap:8px;flex-wrap:wrap;margin:12px 0}
+.slot>div{flex:1 1 120px;min-width:0}
+.slot label{display:block;font-weight:600;font-size:13px;margin-bottom:4px}
+.auth .slot :is(select,input){height:46px;background:white;padding:7px;font-size:15px}
+.slot button{margin-top:24px;color:#923f34;font-size:24px;width:30px}
+#add-slot{margin-top:8px;color:var(--green);font-weight:650}
+.editor .errorlist{font-size:14px;color:#ae2626}
+@media(max-width:680px){.slot>div{flex-basis:45%}.slot>div:first-child,.slot .specific{flex-basis:100%}.slot button{margin:0;font-size:16px;width:auto}.slot button:after{content:" Xóa buổi"}}
+.password-entry{position:relative}
+.auth form .password-entry input:not([type=hidden]){padding-right:65px}
+.password-entry button{position:absolute;right:0;top:0;height:100%;width:60px;font-size:14px;font-weight:600}

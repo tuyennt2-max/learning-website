@@ -1,0 +1,28 @@
+<div class="study" id="study">
+  <div class="study-heading">
+    <h2>Lịch sử học tập</h2>
+    <small>Tháng {{ study.month|date:"m/Y" }} · {{ study.rows|length }} buổi có dữ liệu</small>
+  </div>
+  <div class="months" role="group" aria-label="Chọn tháng trong 6 tháng gần nhất">
+    {% for key, date in study.months.items %}
+    <a href="?month={{ key }}{% if offset %}&amp;week={{ offset }}{% endif %}#study" {% if key == study.selected %}aria-current="true"{% endif %}>{{ date|date:"m/Y" }}</a>
+    {% endfor %}
+  </div>
+  {% if study.invalid %}<p role="status">Chỉ xem được 6 tháng gần nhất. Đang hiển thị tháng hiện tại.</p>{% endif %}
+  <div class="month-totals">
+    {% for label, n in study.counts %}<div><strong>{{ n }}</strong>{{ label }}</div>{% endfor %}
+  </div>
+  {% for row in study.rows %}
+    <div class="study-entry">
+      <div class="study-heading">
+        <b>{{ row.lesson.starts_at|date:"d/m · H:i" }} · {{ row.lesson.classroom.name }}</b>
+        {% if row.attendance %}<strong data-state="{{ row.attendance.status }}">{{ row.attendance.get_status_display }}</strong>
+        {% else %}<small>Chưa điểm danh</small>{% endif %}
+      </div>
+      {% if row.lesson.content %}<p>{{ row.lesson.content }}</p>{% endif %}
+      {% for grade in row.grades %}<p>{{ grade.category }} · <b>{{ grade.score|floatformat:"-2" }}</b></p>{% endfor %}
+      {% for note in row.comments %}<p><b>{% if note.enrollment_id %}Nhận xét riêng{% else %}Cả lớp{% endif %} · </b>{{ note.body }}</p>{% endfor %}
+      {% if teacher %}<a href="{% url 'lesson_book' room.pk row.lesson.pk %}">Mở sổ buổi học →</a>{% endif %}
+    </div>
+  {% empty %}<p class="study-empty">Chưa có điểm danh, điểm hoặc nhận xét trong tháng này.</p>{% endfor %}
+</div>

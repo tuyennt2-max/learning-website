@@ -1,0 +1,5 @@
+{% extends "layouts/account.html" %}
+{% block content %}
+<h1 class="text-xl font-bold">Bạn không có quyền truy cập trang này.</h1>
+{% if user.is_authenticated %}{% include "auth/logout.html" %}{% endif %}
+{% endblock %}

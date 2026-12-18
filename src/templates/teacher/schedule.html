@@ -1,0 +1,14 @@
+{% load static %}
+<fieldset class="editor">
+  <legend>Lịch học</legend>
+  <small>Chọn thứ để lặp hằng tuần hoặc chọn ngày cụ thể cho một buổi. Giờ Việt Nam.</small>
+  {% if form.instance.schedule and not form.instance.slots %}
+    <p>Lịch cũ vẫn được giữ cho đến khi bạn thêm lịch mới. {{ form.instance.schedule }}</p>
+  {% endif %}
+  {{ schedule.management_form }}
+  {{ schedule.non_form_errors }}
+  <div id="slots">{% for row in schedule %}{% include "teacher/slot.html" %}{% endfor %}</div>
+  <template id="blank-slot">{% include "teacher/slot.html" with row=schedule.empty_form %}</template>
+  <button id="add-slot" type="button">+ Thêm buổi học</button>
+</fieldset>
+<script defer src="{% static 'js/schedule.js' %}"></script>

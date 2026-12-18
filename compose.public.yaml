@@ -1,0 +1,33 @@
+name: learning-preview
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${PUBLIC_PASSWORD:?}
+    volumes:
+      - preview:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "localhost"]
+      interval: 3s
+      retries: 20
+  web:
+    tmpfs:
+      - /app/staticfiles:mode=1777
+    build: .
+    environment:
+      SECRET_KEY: ${PUBLIC_SECRET:?}
+      POSTGRES_PASSWORD: ${PUBLIC_PASSWORD:?}
+      POSTGRES_HOST: db
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      ALLOWED_HOSTS: ${PUBLIC_HOST:-localhost}
+      DJANGO_SETTINGS_MODULE: config.settings.production
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "python manage.py migrate --noinput && python manage.py collectstatic --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000"
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --protocol http2 --url http://web:8000
+volumes:
+  preview:

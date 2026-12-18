@@ -1,0 +1,4 @@
+<form method="post" action="{% url 'logout' %}">
+  {% csrf_token %}
+  <button class="font-semibold text-emerald-800" type="submit">Đăng xuất</button>
+</form>

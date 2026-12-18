@@ -1,0 +1,19 @@
+services:
+  public-web:
+    build: .
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      DJANGO_SETTINGS_MODULE: config.settings.production
+      ALLOWED_HOSTS: ${NGROK_HOST:-localhost}
+    tmpfs:
+      - /app/staticfiles:mode=1777
+    networks: [default, edge]
+    command: sh -c "python manage.py migrate --check && python manage.py collectstatic --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000"
+  ngrok:
+    image: ngrok/ngrok:latest
+    env_file: .env.ngrok
+    networks: [edge]
+    command: ["http", "http://public-web:8000", "--log=stdout", "--log-format=json", "--inspect=false"]
+networks:
+  edge:

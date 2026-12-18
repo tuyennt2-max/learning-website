@@ -1,0 +1,50 @@
+.auth main:has(.book){max-width:1040px;justify-content:flex-start}
+.book{display:grid;gap:18px;overflow-wrap:anywhere}
+.book>*{min-width:0}
+.book h1{font-size:clamp(22px,3vw,30px);line-height:1.2;letter-spacing:-.6px;font-weight:750}
+.book h2{font-size:20px;font-weight:750}
+.book p,.book small{font-size:14px}
+.book details{border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+.book summary{cursor:pointer;color:var(--green);font-weight:650}
+.book details[open] summary{margin-bottom:12px}
+.book .history{max-height:270px;overflow:auto}
+.history a{display:flex;gap:10px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.book .badge,.book .count,.book .notice{background:var(--mint);color:var(--green);padding:8px 12px;border-radius:10px;font-size:14px;font-weight:650}
+.badges,.filters,.picker{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.book .badge:hover,.book .badge[aria-current],.book .save:hover{background:#8f1744;color:white}
+.badges{font-size:14px}
+#roster .badges{margin-left:auto}
+.filters input{flex:2 1 220px}
+.filters select,.book input[type=search]{border:1px solid var(--line);border-radius:12px;padding:10px}
+.picker{align-items:end}
+.picker>div{flex:1 1 150px}
+.book .save{border-radius:12px;padding:11px 20px;font-weight:650}
+.book button:disabled{opacity:.55;cursor:default}
+.book label{font-size:14px;font-weight:650;display:block;margin-bottom:4px}
+.profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.profile-fields>div:last-child{grid-column:1/-1}
+.book .errorlist{color:#ac1835;font-size:14px}
+#roll{display:grid;gap:12px;min-width:0}
+#roll>*{min-width:0}
+#totals{font-weight:700;color:var(--green);white-space:pre-wrap}
+.roll-head,.roll-row:not([hidden]){display:grid;grid-template-columns:1.25fr 1fr 90px 1.4fr;gap:12px;align-items:center;font-size:14px}
+.roll-head{padding:10px;background:var(--paper);border-radius:8px}
+.roll-row{padding:0 10px 12px;border-bottom:1px solid var(--line)}
+.roll-row>div{min-width:0}
+.roll-row textarea{display:block;min-height:44px}
+.auth .book [data-state=present]{color:#116347;background:#e3f7ef;border-color:#b5e6ce}
+.auth .book [data-state=late]{color:#80510b;background:#fff3ce;border-color:#edd69c}
+.auth .book [data-state=absent]{color:#982538;background:#ffe5ec}
+.auth .book [data-state=excused]{color:#4f43a0;background:#edeaff}
+@media(min-width:761px){.roll-row label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}}
+@media(max-width:760px){
+ .auth main:has(.book) section{padding:16px}
+ .roll-head{display:none}
+ .roll-row:not([hidden]){grid-template-columns:minmax(0,1fr) 82px;gap:8px;padding:12px;background:var(--paper);border-radius:14px}
+ .roll-row>div:first-of-type,.roll-row>div:last-of-type{grid-column:1/-1}
+ .profile-fields{grid-template-columns:1fr}
+ .book #roster li{flex-wrap:wrap}
+ .filters select{width:100%}
+}
+#roster .student-name{font-weight:700;text-underline-offset:3px}
+#roster .student-name:is(:hover,:focus-visible){text-decoration:underline}

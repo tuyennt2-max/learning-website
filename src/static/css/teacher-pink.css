@@ -1,0 +1,80 @@
+/* Teacher pages only. The timetable keeps its per-class colors. */
+body {
+  --ink:#48283a;
+  --green:#b4215c;
+  --muted:#775a6c;
+  --line:#f0dae4;
+  --mint:#ffe6f0;
+  --rose:#d42c6a;
+  --paper:#fff7fa;
+  color:var(--ink);
+  background:var(--paper);
+  accent-color:var(--rose);
+}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.brand,.auth .logo{color:#752446}
+.brand i,.auth .logo svg{background:var(--rose);position:relative}
+.brand i:after,.account-menu .profile i:after,.auth .logo:after{
+  content:"";position:absolute;top:-7px;right:-7px;width:22px;height:18px;
+  background:url('../images/ribbon.svg') center/contain no-repeat;transform:rotate(18deg)
+}
+.account-menu .profile,.account-links,.auth section{border-color:var(--line)}
+.account-menu .profile i{position:relative;background:var(--mint);color:var(--green)}
+.account-menu .profile i:after{width:18px;right:-3px;top:-4px}
+.account-menu summary:hover,.account-menu[open] summary,.stats a:hover{
+  background:#fffafd;border-color:#ee97b9
+}
+nav a[aria-current]{background:var(--mint);color:#a71d51;font-weight:700}
+section,.stats a,.account-links{box-shadow:0 4px 16px #93205008}
+.welcome{
+  color:#6c2242;border:1px solid #ffc5da;
+  background:
+    linear-gradient(90deg,#ffe5ef 0%,#ffdeeb 50%,transparent 83%),
+    radial-gradient(#ffffff96 1.7px,transparent 2px) 0 0/18px 18px,#ffc9de;
+}
+.welcome h1{color:#801c46;font-weight:800}
+.welcome img{width:35%;right:3%;bottom:0;filter:drop-shadow(0 4px 0 #d64d7c1a)}
+.welcome small{font-weight:700}
+.stats a:first-child i{background:var(--mint);color:var(--rose)}
+.stats a:nth-child(2) i{background:#f1e6ff;color:#8851b9}
+.stats a:nth-child(3) i{background:#ffebdf;color:#b64e2c}
+.stats a:nth-child(4) i{background:#ffe6ed;color:#bc3558}
+.new-room{background:var(--rose)}
+.new-room:hover,.auth button[type=submit]:hover{background:#9c194b;color:white}
+.week-scroll,.day,.day-title,.zone{border-color:#eedde6}
+.day-title,.zone{background:#fff6fa;color:#795065}
+.day-title small,.free,.ticks{color:#7a5a6a}
+.day[aria-current] .day-title{background:#ffdeec;color:#922249}
+.day[aria-current] .day-title b{background:var(--rose)}
+.day[aria-current] .events{background-color:#fff3f8}
+.events{background-image:linear-gradient(to bottom,transparent calc(50% - 1px),#f8f0f4 calc(50% - 1px) 50%,transparent 50% calc(100% - 1px),#f0e1e9 calc(100% - 1px))}
+.auth{background:radial-gradient(#fbd9e7 1px,transparent 1.5px) 0 0/24px 24px,var(--paper)}
+.auth .logo{position:relative}
+.auth .logo:after{left:29px}
+.auth section{box-shadow:0 12px 42px #9629500d}
+.auth form :is(textarea,select,input:not([type=hidden])){background:#fffcfd;border-color:#e7c8d8}
+.auth .editor,.auth .bg-emerald-50{background:#fff3f8;border-color:#f5c9db}
+.auth :is(p,.editor small,.text-slate-600){color:var(--muted)}
+.auth :is(a:hover,.text-emerald-800){color:#931645}
+.auth .password-entry button{color:var(--green)}
+@media(max-width:740px){
+  .welcome{padding:18px 27% 18px 16px}
+  .welcome h1{font-size:21px;letter-spacing:-.6px}
+  .welcome img{width:34%;right:0;height:auto;bottom:6%}
+  .welcome p{font-size:13px}
+  .auth .logo:after{left:24px}
+}
+
+@media(min-width:981px){.brand{font-size:16px;margin:0;white-space:nowrap}}
+#classes article:has(.room-name){position:relative}
+.room-name{color:var(--green);font-size:16px}
+.room-name:after{content:"";position:absolute;inset:0}
+.room-name:hover{text-decoration:underline}
+.room-actions{position:relative;z-index:1;width:fit-content}
+.auth main:has(.roster-heading){max-width:760px}
+.roster-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.roster-heading .primary{padding:10px 14px;color:white}
+#roster-search{border:1px solid var(--line);width:100%;padding:12px;border-radius:12px}
+#roster li:not([hidden]){display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:13px 0;overflow-wrap:anywhere}
+#roster li span{background:var(--mint);color:var(--green);border-radius:12px;min-width:38px;text-align:center;line-height:38px;font-weight:650}
+#roster small{display:block;color:var(--muted)}

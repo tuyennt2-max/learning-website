@@ -1,0 +1,8 @@
+<div class="slot" {% if row.DELETE.value %}hidden{% endif %}>
+  <div>{{ row.day.label_tag }}{{ row.day }}{{ row.day.errors }}</div>
+  <div class="specific">{{ row.date.label_tag }}{{ row.date }}{{ row.date.errors }}</div>
+  <div>{{ row.time.label_tag }}{{ row.time }}{{ row.time.errors }}</div>
+  <div>{{ row.end.label_tag }}{{ row.end }}{{ row.end.errors }}</div>
+  <div hidden>{{ row.DELETE }}</div>
+  <button type="button" aria-label="Xóa buổi học">×</button>
+</div>

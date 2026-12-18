@@ -1,0 +1,15 @@
+{% extends "layouts/account.html" %}
+{% load static %}
+{% block theme %}
+<link rel="stylesheet" href="{% static 'css/teacher-pink.css' %}">
+<link rel="stylesheet" href="{% static 'css/book.css' %}">
+{% if study %}<link rel="stylesheet" href="{% static 'css/history.css' %}">{% endif %}
+{% endblock %}
+{% block content %}
+<div class="book">
+  {% if room %}<a href="{% url 'class_members' room.pk %}">← {{ room.name }} · Danh sách lớp</a>
+  {% else %}<a href="{% url 'teacher' %}#classes">← Tổng quan</a>{% endif %}
+  {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+  {% block book %}{% endblock %}
+</div>
+{% endblock %}

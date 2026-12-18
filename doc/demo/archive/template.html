@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lớp học của tôi · Bản demo</title>
+  <link rel="stylesheet" href="{% static 'css/demo.css' %}">
+  {% if teacher_demo %}
+  <link rel="stylesheet" href="{% static 'css/teacher-demo.css' %}">
+  <script defer src="{% static 'js/management-demo.js' %}"></script>
+  <script defer src="{% static 'js/teacher-demo.js' %}"></script>
+  {% else %}
+  <script defer src="{% static 'js/demo.js' %}"></script>
+  {% endif %}
+</head>
+<body>
+  <aside>
+    {% include "components/brand.html" %}
+    <nav aria-label="Điều hướng"></nav>
+    <a class="switch" href="{% if teacher_demo %}{% url 'demo' %}{% else %}{% url 'teacher_demo' %}{% endif %}">⇄ Demo {% if teacher_demo %}học sinh{% else %}giáo viên{% endif %}</a>
+    <a class="exit" href="{% url 'home' %}">← &nbsp; Thoát bản demo</a>
+  </aside>
+  <main>
+    <header><h1></h1><span class="tag">Dữ liệu mẫu</span><div class="profile">{% if teacher_demo %}<i>ÁD</i><div>Ánh Duyên Dương<small>Giáo viên · Admin</small></div>{% else %}<i>MA</i><div>Minh Anh<small>Toán 9A</small></div>{% endif %}</div></header>
+    {% if not teacher_demo %}
+    <section class="hello">
+      <div><small>TOÁN 9A &nbsp; / &nbsp; TUẦN 06</small><h2>Chào Minh Anh!</h2><div id="message"></div></div>
+      <img src="{% static 'images/reader.svg' %}" alt="">
+    </section>
+    {% endif %}
+    <div id="page"></div>
+  </main>
+  <dialog aria-labelledby="title"><form method="dialog"><button aria-label="Đóng">×</button></form><div id="detail"></div></dialog>
+</body>
+</html>

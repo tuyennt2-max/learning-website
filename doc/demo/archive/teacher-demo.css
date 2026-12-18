@@ -1,0 +1,56 @@
+.tools,.metrics,.class-heading,.record,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tools{justify-content:space-between;margin-bottom:18px}
+.metrics{margin-bottom:24px}
+.metrics article{flex:1;min-width:138px;padding:20px}
+.metrics article:first-child{background:#d8f2e5;border-color:#ccebdc}
+.metrics strong{display:block;font-size:31px;letter-spacing:-1px;margin:5px 0}
+.class-heading{padding:22px;background:#d8f2e5;border-radius:18px;margin:16px 0 20px;justify-content:space-between}
+.class-heading h2{font-size:25px}
+input{font:inherit;border:1px solid #cedbd6;border-radius:9px;padding:10px;width:100%;min-width:0;color:inherit}
+label{display:block;margin:12px 0;font-weight:600}
+label input,label select{display:block;margin-top:5px;width:100%}
+.record{padding:16px 0;border-bottom:1px solid var(--line)}
+.record:last-child{border:0;padding-bottom:0}
+.record .name{flex:1;min-width:140px;font-weight:650;overflow-wrap:anywhere}
+.record .schedule{width:26%;font-size:14px}
+.record .size{width:13%;color:var(--dim)}
+.record .score{width:86px}
+.record .note{width:38%}
+.record .tag{min-width:86px;text-align:center}
+.record i{border-radius:50%}
+.tabs a{padding:10px 14px;border-radius:10px;font-weight:600}
+.tabs [aria-current]{color:white;background:var(--green)}
+.notice{color:var(--green);font-weight:600}
+@media(max-width:760px){
+ .metrics article{padding:12px;min-width:40%}
+ .metrics strong{font-size:23px}
+ .record .schedule,.record .note{width:100%}
+ .record .size{width:auto;flex:1}
+ .record .name{min-width:45%}
+ .tabs{gap:3px}
+ .tabs a{padding:8px;font-size:14px}
+ .controls{gap:6px}
+ select,button{font-size:14px;padding:9px}
+}
+@media(max-width:520px){header .tag{display:none}.record .schedule{overflow-wrap:anywhere}.class-heading select{max-width:100%}}
+nav{margin:25px 0;gap:3px}
+nav a{padding:12px;font-size:14px}
+nav a:last-child{border-top:1px solid var(--line)}
+.library-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:18px}
+.library-card article{padding:15px;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+.library-card .between{margin-top:auto}
+.cover{display:grid;place-items:center;height:138px;border-radius:14px;background:#def3e8;color:#105f50;font:italic bold 34px Georgia,serif;position:relative}
+.cover.c1{background:#e3eaff;color:#354f91}
+.cover.c2{background:#fff0d2;color:#95511e}
+.cover .tag{position:absolute;top:12px;left:12px;background:white}
+dialog:has(#lecture){width:min(580px,95%)}
+#lecture input[type=file]{background:#f0f8f5;border:1px dashed #449580;font-size:14px}
+#lecture input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);margin:0}
+#lecture fieldset{border:0;padding:0;margin:10px 0}
+#lecture fieldset label{display:inline-flex;gap:6px;align-items:center;margin:6px 12px 6px 0;font-weight:400}
+#lecture video{width:100%;max-height:195px;background:#17312d}
+#lecture [role=alert]{color:#a33924}
+#page .record button{font-size:14px}
+#page .tools input{max-width:300px}
+@media(max-width:1100px){nav{margin:10px 0 0}nav a:last-child{border:0}}
+@media(max-width:800px){header .profile div{display:block;font-size:12px}header .profile small{font-size:11px}header .profile i{display:none}header .profile{flex:none}h1{font-size:18px}}
